@@ -1471,6 +1471,7 @@ Module {
         Property { name: "information"; type: "string"; isReadonly: true }
         Property { name: "multiparty"; type: "bool"; isReadonly: true }
         Property { name: "emergency"; type: "bool"; isReadonly: true }
+        Property { name: "ims"; type: "bool"; isReadonly: true }
         Property { name: "remoteHeld"; type: "bool"; isReadonly: true }
         Property { name: "icon"; type: "uchar"; isReadonly: true }
         Signal {
@@ -1512,6 +1513,10 @@ Module {
         Signal {
             name: "emergencyChanged"
             Parameter { name: "emergency"; type: "bool" }
+        }
+        Signal {
+            name: "imsChanged"
+            Parameter { name: "ims"; type: "bool" }
         }
         Signal {
             name: "remoteHeldChanged"

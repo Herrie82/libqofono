@@ -39,6 +39,7 @@ class QOFONOSHARED_EXPORT QOfonoVoiceCall : public QOfonoObject
     Q_PROPERTY(QString bearer READ bearer NOTIFY bearerChanged)
     Q_PROPERTY(bool multiparty READ multiparty NOTIFY multipartyChanged)
     Q_PROPERTY(bool emergency READ emergency NOTIFY emergencyChanged)
+    Q_PROPERTY(bool ims READ ims NOTIFY imsChanged)
     Q_PROPERTY(bool remoteHeld READ remoteHeld NOTIFY remoteHeldChanged)
     Q_PROPERTY(quint8 icon READ icon NOTIFY iconChanged)
 
@@ -67,6 +68,7 @@ public:
     QString bearer() const;
     bool multiparty() const;
     bool emergency() const;
+    bool ims() const;
     quint8 icon() const;
     bool remoteHeld() const;
     bool remoteMultiparty() const;
@@ -85,6 +87,7 @@ Q_SIGNALS:
     void multipartyChanged(bool multiparty);
     void iconChanged(const quint8 &icon);
     void emergencyChanged(bool emergency);
+    void imsChanged(bool ims);
     void remoteHeldChanged(bool remoteHeld);
     void remoteMultipartyChanged(bool remoteMultiparty);
 

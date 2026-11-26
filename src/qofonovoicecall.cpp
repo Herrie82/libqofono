@@ -91,6 +91,8 @@ void QOfonoVoiceCall::propertyChanged(const QString &property, const QVariant &v
         Q_EMIT iconChanged(value.value<quint8>());
     } else if (property == QLatin1String("Emergency")) {
         Q_EMIT emergencyChanged(value.toBool());
+    } else if (property == QLatin1String("IMS")) {
+        Q_EMIT imsChanged(value.toBool());
     } else if (property == QLatin1String("RemoteHeld")) {
         Q_EMIT remoteHeldChanged(value.toBool());
     } else if (property == QLatin1String("RemoteMultiparty")) {
@@ -141,6 +143,16 @@ bool QOfonoVoiceCall::multiparty() const
 bool QOfonoVoiceCall::emergency() const
 {
     return getBool("Emergency");
+}
+
+/*!
+    True if oFono reports the call as carried over IMS, false for a
+    circuit-switched call or when it isn't reported. With bearer() it tells
+    VoLTE/VoNR ("cellular") from VoWiFi ("iwlan").
+*/
+bool QOfonoVoiceCall::ims() const
+{
+    return getBool("IMS");
 }
 
 quint8 QOfonoVoiceCall::icon() const

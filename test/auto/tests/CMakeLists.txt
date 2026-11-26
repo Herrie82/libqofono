@@ -17,6 +17,7 @@ set(TEST_SRCS
     tst_qofonosupplementaryservices.cpp
     tst_qofonovoicecallmanager.cpp
     tst_qofonovoicecall.cpp
+    tst_qofonovoicecallims.cpp
     tst_qofonocallvolume.cpp
     tst_qofonomultipartycall.cpp
     tst_qofonocellbroadcast.cpp
